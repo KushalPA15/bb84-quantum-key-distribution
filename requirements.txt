@@ -6,3 +6,4 @@ matplotlib>=3.8
 pylatexenc>=2.10      # needed by Qiskit to draw circuit diagrams
 pytest>=8.0           # runs the tests
 notebook>=7.0         # only needed to open the notebook on your computer
+streamlit>=1.40       # interactive dashboard (dashboard/app.py); brings pandas and altair

@@ -11,10 +11,20 @@ The two "bases" (two ways to write and read a bit on a qubit):
     basis 1 = X basis :  bit 0 -> |+>    bit 1 -> |->    (superpositions)
 """
 
+import numpy as np
 from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister
 
 Z_BASIS = 0
 X_BASIS = 1
+
+
+def _validate_bit(name, value, allow_none=False):
+    if allow_none and value is None:
+        return
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)) \
+            or value not in (0, 1):
+        expected = "0, 1, or None" if allow_none else "0 or 1"
+        raise ValueError(f"{name} must be {expected}, got {value!r}.")
 
 
 def build_random_bit_circuit():
@@ -35,6 +45,11 @@ def build_bb84_circuit(alice_bit, alice_basis, bob_basis, eve_basis=None):
     eve_basis   : None  -> nobody is listening
                   0 / 1 -> Eve measures in this basis and sends the qubit on
     """
+    _validate_bit("alice_bit", alice_bit)
+    _validate_bit("alice_basis", alice_basis)
+    _validate_bit("bob_basis", bob_basis)
+    _validate_bit("eve_basis", eve_basis, allow_none=True)
+
     qubit = QuantumRegister(1, "q")
     bob_result = ClassicalRegister(1, "bob")
 

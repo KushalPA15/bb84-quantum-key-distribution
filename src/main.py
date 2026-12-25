@@ -3,7 +3,7 @@ main.py - runs the whole project.
 
     python src/main.py
 
-It runs the six experiments, prints the results, and saves every diagram,
+It runs the eight experiments, prints the results, and saves every diagram,
 chart, table and log inside the outputs folder.
 """
 
@@ -109,9 +109,39 @@ def main():
     save_csv("exp6_partial_eve", partial)
     plots.plot_partial_eve(partial, charts / "exp6_partial_interception.png")
 
+    log("\nEXPERIMENT 7: full pipeline under different attacks "
+        "(sift -> QBER -> Cascade -> privacy amplification)")
+    attacks = ex.experiment_7_attack_scenarios(SEED + 7000)
+    for r in attacks:
+        rec = (f"Cascade fixed {r['errors_before_ec']} -> {r['errors_after_ec']}"
+               f" errors, revealed {r['ec_bits_revealed']} bits"
+               if r["errors_before_ec"] is not None else "no error correction")
+        eve_pa = (f", Eve {r['eve_agreement_before_pa']:.1%} -> "
+                  f"{r['eve_agreement_after_pa']:.1%}"
+                  if r["eve_agreement_after_pa"] is not None else "")
+        log(f"  Eve on {r['eve_fraction']:.0%}: QBER {r['true_qber']:.1%} "
+            f"(theory {r['theory_qber']:.1%}), sample {r['sample_qber']:.1%}, "
+            f"{r['sifted_errors']} wrong of {r['sifted_bits']} sifted | "
+            f"detected: {r['attack_detected']} | {rec} | "
+            f"final key {r['final_key_bits']} bits{eve_pa} | "
+            f"{'ACCEPTED' if r['accepted'] else 'REJECTED'}")
+    save_csv("exp7_attack_scenarios", attacks)
+    plots.plot_attack_scenarios(attacks, charts / "exp7_attack_scenarios.png")
+
+    log("\nEXPERIMENT 8: final key length versus qubits sent "
+        "(4% channel noise, no Eve)")
+    lengths = ex.experiment_8_key_length(SEED + 8000)
+    for r in lengths:
+        log(f"  {r['qubits_sent']:5d} sent -> {r['sifted_bits']} sifted -> "
+            f"{r['bits_after_sample']} after sample -> "
+            f"{r['final_key_bits']} final ({r['final_fraction']:.1%})")
+    save_csv("exp8_key_length", lengths)
+    plots.plot_key_length(lengths, charts / "exp8_final_key_length.png")
+    plots.plot_key_reduction(lengths[-1], charts / "exp8_key_reduction.png")
+
     summary = {"seed": SEED, "exp1": bases, "exp2": no_eve, "exp3": eve,
                "classical": classical, "exp4": detection, "exp5": noise,
-               "exp6": partial}
+               "exp6": partial, "exp7": attacks, "exp8": lengths}
     with open(OUT / "measurement_results" / "all_results.json", "w",
               encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

@@ -1,13 +1,21 @@
 """
-experiments.py - the six experiments. Each function returns plain numbers;
+experiments.py - the experiments. Each function returns plain numbers;
 main.py saves them and plots.py draws them.
+
+Experiments 1-6 study the quantum part (sifting, QBER, detection).
+Experiments 7-8 run the full pipeline including error correction and
+privacy amplification (see pipeline.py).
 """
 
 import numpy as np
 
+from attacks import (
+    SWEEP_FRACTIONS, theoretical_eve_guess_accuracy, theoretical_qber,
+)
 from bb84_protocol import (
     calculate_qber, check_and_make_key, send_qubits, xor_with_key,
 )
+from pipeline import QKDParameters, run_qkd_session
 from quantum_circuit import build_bb84_circuit
 from simulator import run_counts
 
@@ -146,4 +154,71 @@ def experiment_6_partial_eve(seed, fractions=(0, .2, .4, .6, .8, 1.0), n=2000):
                      "margin_95": error_margin(qber, len(a)),
                      # share of the key Eve read AND got right
                      "eve_read_correctly": float(np.mean(e == a))})
+    return rows
+
+
+def experiment_7_attack_scenarios(seed, fractions=SWEEP_FRACTIONS, n=2000,
+                                  noise_level=0.0):
+    """Full pipeline (sifting -> QBER -> Cascade -> privacy amplification)
+    for no Eve, partial Eve at several probabilities, and full Eve.
+
+    Theory: QBER = fraction / 4 (plus noise, see attacks.py). Eve's guess of
+    a key bit is right 0.75 * f + 0.5 * (1 - f) of the time before privacy
+    amplification and should drop to about 50% (pure guessing) after it.
+    """
+    rows = []
+    for i, f in enumerate(fractions):
+        result = run_qkd_session(QKDParameters(
+            n_qubits=n, eve_fraction=f, noise_level=noise_level,
+            seed=seed + 100 * i))
+        row = result.summary()
+        row["margin_95"] = error_margin(row["true_qber"], row["sifted_bits"])
+        row["theory_eve_agreement"] = theoretical_eve_guess_accuracy(f)
+        rows.append(row)
+    return rows
+
+
+def experiment_8_key_length(seed, sizes=(250, 500, 1000, 2000, 4000),
+                            noise_level=0.04, eve_fraction=0.0):
+    """How long is the final key for different numbers of sent qubits?
+
+    Each stage removes bits: sifting (~50%), the public QBER sample (20%),
+    and privacy amplification (Eve's possible information, the parities
+    revealed by Cascade, and a fixed safety margin of about 66 bits).
+    """
+    rows = []
+    for i, n in enumerate(sizes):
+        result = run_qkd_session(QKDParameters(
+            n_qubits=n, noise_level=noise_level, eve_fraction=eve_fraction,
+            seed=seed + 100 * i))
+        amp, rec = result.amplification, result.reconciliation
+        rows.append({
+            "qubits_sent": n,
+            "sifted_bits": result.sifted_length,
+            "sample_bits": len(result.sample_indices),
+            "bits_after_sample": len(result.alice_remaining),
+            "sample_qber": result.sample_qber,
+            "ec_bits_revealed": rec.bits_revealed if rec else None,
+            "eve_info_bound_bits": amp.eve_info_bound_bits if amp else None,
+            "safety_margin_bits": amp.safety_margin_bits if amp else None,
+            "final_key_bits": result.final_key_length,
+            "final_fraction": result.final_key_length / n,
+            "accepted": result.accepted,
+            "status": result.status,
+        })
+    return rows
+
+
+def noise_sweep(seed, levels=(0, .05, .10, .15, .20, .25, .30), n=1000,
+                eve_fraction=0.0):
+    """QBER versus channel noise for one interception fraction (dashboard)."""
+    rows = []
+    for i, p in enumerate(levels):
+        t = send_qubits(n, seed + 100 * i, eve_fraction=eve_fraction,
+                        noise_level=p)
+        qber = calculate_qber(t.alice_key, t.bob_key)
+        rows.append({"noise_level": p, "eve_fraction": eve_fraction,
+                     "sifted_bits": len(t.alice_key), "qber": qber,
+                     "theory": theoretical_qber(eve_fraction, p),
+                     "margin_95": error_margin(qber, len(t.alice_key))})
     return rows

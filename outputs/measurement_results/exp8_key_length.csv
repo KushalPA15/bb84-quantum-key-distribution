@@ -1,0 +1,6 @@
+qubits_sent,sifted_bits,sample_bits,bits_after_sample,sample_qber,ec_bits_revealed,eve_info_bound_bits,safety_margin_bits,final_key_bits,final_fraction,accepted,status
+250,127,25,102,0.04,99,72.69779204737594,66.43856189774725,0,0.0,False,"Aborted: after subtracting Eve's possible information and the revealed parities, no secret bits remain. Send more qubits."
+500,256,51,205,0.0196078431372549,110,98.1097128943979,66.43856189774725,0,0.0,False,"Aborted: after subtracting Eve's possible information and the revealed parities, no secret bits remain. Send more qubits."
+1000,507,101,406,0.009900990099009901,129,123.02666849259337,66.43856189774725,87,0.087,True,Accepted: 87-bit final key shared by Alice and Bob.
+2000,968,194,774,0.010309278350515464,196,176.04008528577506,66.43856189774725,335,0.1675,True,Accepted: 335-bit final key shared by Alice and Bob.
+4000,1982,396,1586,0.020202020202020204,362,379.553140636054,66.43856189774725,778,0.1945,True,Accepted: 778-bit final key shared by Alice and Bob.

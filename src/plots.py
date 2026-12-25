@@ -137,3 +137,107 @@ def plot_partial_eve(rows, path):
     _percent_axis(ax, 0.32)
     ax.legend(frameon=False, loc="upper left")
     _save(fig, path)
+
+
+GREEN, RED = "#2da44e", "#cf222e"
+
+
+def plot_attack_scenarios(rows, path):
+    """QBER versus interception probability, coloured by the final decision,
+    next to Eve's agreement with the key before and after privacy
+    amplification."""
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 4.4))
+    x = [r["eve_fraction"] for r in rows]
+    ax.plot(x, [r["theory_qber"] for r in rows], color=GREY, linewidth=1.5,
+            label="Theory: fraction / 4")
+    ax.errorbar(x, [r["true_qber"] for r in rows],
+                yerr=[r["margin_95"] for r in rows], fmt="none",
+                ecolor=INK, capsize=3)
+    for r in rows:
+        ax.plot(r["eve_fraction"], r["true_qber"], "o", markersize=8,
+                color=GREEN if r["accepted"] else RED)
+    ax.plot([], [], "o", color=GREEN, label="Final key accepted")
+    ax.plot([], [], "o", color=RED, label="Key rejected")
+    ax.axhline(QBER_LIMIT, color=GREY, linestyle="--", linewidth=1.2)
+    ax.text(0.0, QBER_LIMIT + 0.006, "11% limit", color=GREY, fontsize=10)
+    ax.set_xlabel("Interception probability")
+    ax.set_ylabel("QBER (whole sifted key)")
+    ax.set_title("QBER rises with interception")
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+    _percent_axis(ax, 0.32)
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+
+    done = [r for r in rows if r["eve_agreement_before_pa"] is not None]
+    xs = [r["eve_fraction"] for r in done]
+    ax2.plot(x, [r["theory_eve_agreement"] for r in rows], color=GREY,
+             linewidth=1.5, label="Theory before PA")
+    ax2.plot(xs, [r["eve_agreement_before_pa"] for r in done], "o",
+             color=ORANGE, markersize=8, label="Before privacy amplification")
+    after = [r for r in done if r["eve_agreement_after_pa"] is not None]
+    ax2.plot([r["eve_fraction"] for r in after],
+             [r["eve_agreement_after_pa"] for r in after], "s",
+             color=BLUE, markersize=8, label="After privacy amplification")
+    ax2.axhline(0.5, color=GREY, linestyle=":", linewidth=1.2)
+    ax2.text(0.62, 0.465, "50% = pure guessing", color=GREY, fontsize=10)
+    ax2.set_xlabel("Interception probability")
+    ax2.set_ylabel("Eve's bits matching Alice's key")
+    ax2.set_title("Hashing removes Eve's partial knowledge")
+    ax2.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+    ax2.yaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+    ax2.set_ylim(0.4, 0.85)
+    ax2.grid(axis="y", color="#e8e8e8", linewidth=0.8)
+    ax2.legend(frameon=False, loc="upper left", fontsize=9)
+    fig.tight_layout()
+    _save(fig, path)
+
+
+def plot_key_length(rows, path):
+    """Key length after each stage versus the number of qubits sent."""
+    fig, ax = plt.subplots(figsize=(6.6, 4.2))
+    x = [r["qubits_sent"] for r in rows]
+    for key, label, color in (("sifted_bits", "Sifted key", GREY),
+                              ("bits_after_sample", "After QBER sample", ORANGE),
+                              ("final_key_bits", "Final secure key", BLUE)):
+        ax.plot(x, [r[key] for r in rows], "o-", color=color, label=label)
+    ax.set_xlabel("Qubits sent")
+    ax.set_ylabel("Key length (bits)")
+    ax.set_title("Longer transmissions give a larger key share")
+    ax.grid(color="#e8e8e8", linewidth=0.8)
+    ax.legend(frameon=False, loc="upper left")
+    _save(fig, path)
+
+
+def plot_key_reduction(row, path):
+    """Where the bits go for one run: a horizontal 'waterfall'."""
+    steps = [
+        ("Qubits sent", row["qubits_sent"]),
+        ("Sifting (bases differ)", row["qubits_sent"] - row["sifted_bits"]),
+        ("Public QBER sample", row["sample_bits"]),
+        ("Eve's possible info n*h(Q)", row["eve_info_bound_bits"] or 0),
+        ("Cascade parities revealed", row["ec_bits_revealed"] or 0),
+        ("Safety margin", row["safety_margin_bits"] or 0),
+    ]
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    level = row["qubits_sent"]
+    labels, lefts, widths, colors = [], [], [], []
+    for i, (name, value) in enumerate(steps):
+        labels.append(name)
+        if i == 0:
+            lefts.append(0); widths.append(value); colors.append(GREY)
+        else:
+            value = min(value, level)
+            level -= value
+            lefts.append(level); widths.append(value); colors.append(ORANGE)
+    labels.append("Final secure key")
+    lefts.append(0); widths.append(row["final_key_bits"]); colors.append(BLUE)
+    y = range(len(labels))[::-1]
+    bars = ax.barh(list(y), widths, left=lefts, color=colors, height=0.6)
+    ax.bar_label(bars, labels=[f"{w:.0f}" for w in widths], padding=3,
+                 fontsize=9)
+    ax.set_yticks(list(y), labels)
+    ax.set_xlabel("Bits")
+    ax.set_title(f"Key reduction for {row['qubits_sent']} qubits "
+                 f"(QBER {row['sample_qber']:.1%})")
+    ax.grid(axis="x", color="#e8e8e8", linewidth=0.8)
+    ax.set_axisbelow(True)
+    _save(fig, path)
