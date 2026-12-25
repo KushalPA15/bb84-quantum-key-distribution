@@ -1,0 +1,69 @@
+BB84 QUANTUM KEY DISTRIBUTION - EXPERIMENT LOG
+Python 3.13.1 | Qiskit 2.6.3 | Aer 0.18.4 | seed 2026
+
+EXPERIMENT 1: every state read in both bases (1024 shots each)
+  |0> read in Z:  0 -> 1024   1 ->    0
+  |0> read in X:  0 ->  500   1 ->  524
+  |1> read in Z:  0 ->    0   1 -> 1024
+  |1> read in X:  0 ->  538   1 ->  486
+  |+> read in Z:  0 ->  517   1 ->  507
+  |+> read in X:  0 -> 1024   1 ->    0
+  |-> read in Z:  0 ->  524   1 ->  500
+  |-> read in X:  0 ->    0   1 -> 1024
+
+EXPERIMENT 2: no eavesdropper
+  First 10 qubits:  Alice bit | Alice basis | Bob basis | Bob bit | kept?
+     1:  0 | X | X | 0 | keep
+     2:  1 | X | Z | 1 | drop
+     3:  1 | X | Z | 0 | drop
+     4:  1 | X | Z | 0 | drop
+     5:  1 | X | X | 1 | keep
+     6:  1 | X | Z | 0 | drop
+     7:  0 | Z | Z | 0 | keep
+     8:  0 | Z | X | 0 | drop
+     9:  1 | X | X | 1 | keep
+    10:  1 | X | X | 1 | keep
+  Sent 2000, kept 976 (48.8%), errors 0, QBER 0.00%
+  Key accepted: True, final key 776 bits, identical: True
+  First 32 key bits: 11100101111010100111000011001100
+  Message 'Meet at 5 pm' -> a88f15b84554bbb74c19d9fe -> 'Meet at 5 pm'
+
+EXPERIMENT 3: Eve intercepts every qubit
+  Kept 1001, errors 259, QBER 25.87% +/- 2.71% (theory 25%)
+  Eve read 75.7% of the key correctly (theory 75%)
+  Sample of 200 bits: QBER 23.0%, key accepted: False
+  Classical comparison: Eve reads 100%, errors 0 -> nobody notices
+
+EXPERIMENT 4: how many bits are needed to catch Eve?
+   1 bits: caught 120/500 = 24.0% (theory 25.0%)
+   2 bits: caught 234/500 = 46.8% (theory 43.8%)
+   4 bits: caught 347/500 = 69.4% (theory 68.4%)
+   6 bits: caught 429/500 = 85.8% (theory 82.2%)
+   8 bits: caught 446/500 = 89.2% (theory 90.0%)
+  10 bits: caught 474/500 = 94.8% (theory 94.4%)
+  15 bits: caught 498/500 = 99.6% (theory 98.7%)
+  20 bits: caught 498/500 = 99.6% (theory 99.7%)
+
+EXPERIMENT 5: noisy channel
+  noise 0%, Eve no : QBER 0.0% (theory 0.0%)
+  noise 0%, Eve yes: QBER 25.1% (theory 25.0%)
+  noise 5%, Eve no : QBER 2.8% (theory 2.5%)
+  noise 5%, Eve yes: QBER 25.9% (theory 26.2%)
+  noise 10%, Eve no : QBER 4.6% (theory 5.0%)
+  noise 10%, Eve yes: QBER 29.4% (theory 27.5%)
+  noise 15%, Eve no : QBER 8.6% (theory 7.5%)
+  noise 15%, Eve yes: QBER 28.7% (theory 28.7%)
+  noise 20%, Eve no : QBER 10.6% (theory 10.0%)
+  noise 20%, Eve yes: QBER 31.4% (theory 30.0%)
+  noise 25%, Eve no : QBER 12.1% (theory 12.5%)
+  noise 25%, Eve yes: QBER 32.5% (theory 31.2%)
+  noise 30%, Eve no : QBER 13.8% (theory 15.0%)
+  noise 30%, Eve yes: QBER 32.4% (theory 32.5%)
+
+EXPERIMENT 6: Eve intercepts only some qubits
+  0% intercepted: QBER 0.0% (theory 0.0%), Eve read 0.0% of the key correctly
+  20% intercepted: QBER 4.2% (theory 5.0%), Eve read 13.0% of the key correctly
+  40% intercepted: QBER 10.9% (theory 10.0%), Eve read 29.4% of the key correctly
+  60% intercepted: QBER 14.4% (theory 15.0%), Eve read 44.3% of the key correctly
+  80% intercepted: QBER 20.8% (theory 20.0%), Eve read 57.7% of the key correctly
+  100% intercepted: QBER 24.6% (theory 25.0%), Eve read 73.1% of the key correctly

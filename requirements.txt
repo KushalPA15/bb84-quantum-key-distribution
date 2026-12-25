@@ -1,0 +1,8 @@
+# Tested with Python 3.13. Qiskit 2.x needs Python 3.10 or newer.
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy>=1.26
+matplotlib>=3.8
+pylatexenc>=2.10      # needed by Qiskit to draw circuit diagrams
+pytest>=8.0           # runs the tests
+notebook>=7.0         # only needed to open the notebook on your computer

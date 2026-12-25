@@ -1,0 +1,347 @@
+{
+  "seed": 2026,
+  "exp1": [
+    {
+      "state_sent": "|0>",
+      "alice_basis": "Z",
+      "bob_basis": "Z",
+      "count_0": 1024,
+      "count_1": 0,
+      "prob_0": 1.0,
+      "prob_1": 0.0
+    },
+    {
+      "state_sent": "|0>",
+      "alice_basis": "Z",
+      "bob_basis": "X",
+      "count_0": 500,
+      "count_1": 524,
+      "prob_0": 0.48828125,
+      "prob_1": 0.51171875
+    },
+    {
+      "state_sent": "|1>",
+      "alice_basis": "Z",
+      "bob_basis": "Z",
+      "count_0": 0,
+      "count_1": 1024,
+      "prob_0": 0.0,
+      "prob_1": 1.0
+    },
+    {
+      "state_sent": "|1>",
+      "alice_basis": "Z",
+      "bob_basis": "X",
+      "count_0": 538,
+      "count_1": 486,
+      "prob_0": 0.525390625,
+      "prob_1": 0.474609375
+    },
+    {
+      "state_sent": "|+>",
+      "alice_basis": "X",
+      "bob_basis": "Z",
+      "count_0": 517,
+      "count_1": 507,
+      "prob_0": 0.5048828125,
+      "prob_1": 0.4951171875
+    },
+    {
+      "state_sent": "|+>",
+      "alice_basis": "X",
+      "bob_basis": "X",
+      "count_0": 1024,
+      "count_1": 0,
+      "prob_0": 1.0,
+      "prob_1": 0.0
+    },
+    {
+      "state_sent": "|->",
+      "alice_basis": "X",
+      "bob_basis": "Z",
+      "count_0": 524,
+      "count_1": 500,
+      "prob_0": 0.51171875,
+      "prob_1": 0.48828125
+    },
+    {
+      "state_sent": "|->",
+      "alice_basis": "X",
+      "bob_basis": "X",
+      "count_0": 0,
+      "count_1": 1024,
+      "prob_0": 0.0,
+      "prob_1": 1.0
+    }
+  ],
+  "exp2": {
+    "scenario": "Quantum channel, no Eve",
+    "qubits_sent": 2000,
+    "sifted_bits": 976,
+    "sifted_fraction": 0.488,
+    "errors": 0,
+    "qber": 0.0,
+    "margin_95": 0.0,
+    "eve_correct": null,
+    "sample_qber": 0.0,
+    "accepted": true,
+    "final_key_bits": 776,
+    "keys_identical": true,
+    "key_first_32": "11100101111010100111000011001100",
+    "message": "Meet at 5 pm",
+    "encrypted_hex": "a88f15b84554bbb74c19d9fe",
+    "decrypted": "Meet at 5 pm"
+  },
+  "exp3": {
+    "scenario": "Quantum channel, Eve on every qubit",
+    "qubits_sent": 2000,
+    "sifted_bits": 1001,
+    "sifted_fraction": 0.5005,
+    "errors": 259,
+    "qber": 0.25874125874125875,
+    "margin_95": 0.027130437041079477,
+    "eve_correct": 0.7572427572427572,
+    "sample_qber": 0.23,
+    "accepted": false
+  },
+  "classical": {
+    "scenario": "Classical channel, Eve copies",
+    "qubits_sent": 0,
+    "sifted_bits": 2000,
+    "sifted_fraction": null,
+    "errors": 0,
+    "qber": 0.0,
+    "margin_95": 0.0,
+    "eve_correct": 1.0
+  },
+  "exp4": [
+    {
+      "bits_compared": 1,
+      "trials": 500,
+      "times_caught": 120,
+      "measured": 0.24,
+      "theory": 0.25,
+      "margin_95": 0.03743548690747858
+    },
+    {
+      "bits_compared": 2,
+      "trials": 500,
+      "times_caught": 234,
+      "measured": 0.468,
+      "theory": 0.4375,
+      "margin_95": 0.0437370827010673
+    },
+    {
+      "bits_compared": 4,
+      "trials": 500,
+      "times_caught": 347,
+      "measured": 0.694,
+      "theory": 0.68359375,
+      "margin_95": 0.04039350300233937
+    },
+    {
+      "bits_compared": 6,
+      "trials": 500,
+      "times_caught": 429,
+      "measured": 0.858,
+      "theory": 0.822021484375,
+      "margin_95": 0.03059559372197245
+    },
+    {
+      "bits_compared": 8,
+      "trials": 500,
+      "times_caught": 446,
+      "measured": 0.892,
+      "theory": 0.8998870849609375,
+      "margin_95": 0.02720604262291743
+    },
+    {
+      "bits_compared": 10,
+      "trials": 500,
+      "times_caught": 474,
+      "measured": 0.948,
+      "theory": 0.9436864852905273,
+      "margin_95": 0.019461526846576052
+    },
+    {
+      "bits_compared": 15,
+      "trials": 500,
+      "times_caught": 498,
+      "measured": 0.996,
+      "theory": 0.9866365389898419,
+      "margin_95": 0.005532618620508739
+    },
+    {
+      "bits_compared": 20,
+      "trials": 500,
+      "times_caught": 498,
+      "measured": 0.996,
+      "theory": 0.996828788061066,
+      "margin_95": 0.005532618620508739
+    }
+  ],
+  "exp5": [
+    {
+      "noise_level": 0,
+      "eve_present": false,
+      "sifted_bits": 990,
+      "qber": 0.0,
+      "theory": 0.0,
+      "margin_95": 0.0
+    },
+    {
+      "noise_level": 0,
+      "eve_present": true,
+      "sifted_bits": 1026,
+      "qber": 0.25146198830409355,
+      "theory": 0.25,
+      "margin_95": 0.026547613925317095
+    },
+    {
+      "noise_level": 0.05,
+      "eve_present": false,
+      "sifted_bits": 1032,
+      "qber": 0.02810077519379845,
+      "theory": 0.025,
+      "margin_95": 0.01008291232592766
+    },
+    {
+      "noise_level": 0.05,
+      "eve_present": true,
+      "sifted_bits": 969,
+      "qber": 0.2590299277605779,
+      "theory": 0.2625,
+      "margin_95": 0.027584777714180355
+    },
+    {
+      "noise_level": 0.1,
+      "eve_present": false,
+      "sifted_bits": 1001,
+      "qber": 0.04595404595404595,
+      "theory": 0.05,
+      "margin_95": 0.012971361317141735
+    },
+    {
+      "noise_level": 0.1,
+      "eve_present": true,
+      "sifted_bits": 1021,
+      "qber": 0.2938295788442703,
+      "theory": 0.275,
+      "margin_95": 0.027941242718349968
+    },
+    {
+      "noise_level": 0.15,
+      "eve_present": false,
+      "sifted_bits": 1019,
+      "qber": 0.08635917566241413,
+      "theory": 0.075,
+      "margin_95": 0.017246897086748314
+    },
+    {
+      "noise_level": 0.15,
+      "eve_present": true,
+      "sifted_bits": 1033,
+      "qber": 0.28654404646660214,
+      "theory": 0.2875,
+      "margin_95": 0.027573074137216325
+    },
+    {
+      "noise_level": 0.2,
+      "eve_present": false,
+      "sifted_bits": 983,
+      "qber": 0.10579857578840285,
+      "theory": 0.1,
+      "margin_95": 0.01922812345156627
+    },
+    {
+      "noise_level": 0.2,
+      "eve_present": true,
+      "sifted_bits": 969,
+      "qber": 0.3137254901960784,
+      "theory": 0.3,
+      "margin_95": 0.029215815969197003
+    },
+    {
+      "noise_level": 0.25,
+      "eve_present": false,
+      "sifted_bits": 973,
+      "qber": 0.12127440904419322,
+      "theory": 0.125,
+      "margin_95": 0.020512135275209387
+    },
+    {
+      "noise_level": 0.25,
+      "eve_present": true,
+      "sifted_bits": 993,
+      "qber": 0.3252769385699899,
+      "theory": 0.3125,
+      "margin_95": 0.02913874622583405
+    },
+    {
+      "noise_level": 0.3,
+      "eve_present": false,
+      "sifted_bits": 1020,
+      "qber": 0.13823529411764707,
+      "theory": 0.15,
+      "margin_95": 0.02118165097471844
+    },
+    {
+      "noise_level": 0.3,
+      "eve_present": true,
+      "sifted_bits": 966,
+      "qber": 0.32401656314699795,
+      "theory": 0.325,
+      "margin_95": 0.02951339301461274
+    }
+  ],
+  "exp6": [
+    {
+      "fraction_intercepted": 0,
+      "sifted_bits": 1001,
+      "qber": 0.0,
+      "theory": 0.0,
+      "margin_95": 0.0,
+      "eve_read_correctly": 0.0
+    },
+    {
+      "fraction_intercepted": 0.2,
+      "sifted_bits": 1030,
+      "qber": 0.04174757281553398,
+      "theory": 0.05,
+      "margin_95": 0.01221498782461759,
+      "eve_read_correctly": 0.13009708737864079
+    },
+    {
+      "fraction_intercepted": 0.4,
+      "sifted_bits": 1006,
+      "qber": 0.10934393638170974,
+      "theory": 0.1,
+      "margin_95": 0.0192845472698542,
+      "eve_read_correctly": 0.294234592445328
+    },
+    {
+      "fraction_intercepted": 0.6,
+      "sifted_bits": 991,
+      "qber": 0.1442986881937437,
+      "theory": 0.15,
+      "margin_95": 0.021878197297960072,
+      "eve_read_correctly": 0.4429868819374369
+    },
+    {
+      "fraction_intercepted": 0.8,
+      "sifted_bits": 1033,
+      "qber": 0.20813165537270087,
+      "theory": 0.2,
+      "margin_95": 0.024757196908087014,
+      "eve_read_correctly": 0.5769603097773476
+    },
+    {
+      "fraction_intercepted": 1.0,
+      "sifted_bits": 1022,
+      "qber": 0.2455968688845401,
+      "theory": 0.25,
+      "margin_95": 0.026390266590788705,
+      "eve_read_correctly": 0.7309197651663405
+    }
+  ]
+}
