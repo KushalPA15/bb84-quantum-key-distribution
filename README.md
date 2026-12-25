@@ -1,63 +1,194 @@
-# BB84 Quantum Key Distribution with Qiskit
+# Quantum Key Distribution with Qiskit
 
-**Simulating secure key sharing and detecting an eavesdropper**
+**Simulating Secure Key Sharing and Detecting an Eavesdropper Using the BB84 Protocol**
 
-Alice wants to share a secret key with Bob. She sends it as qubits. If Eve reads the qubits on the way, quantum measurement disturbs some of them, so Alice and Bob see errors and throw the key away. This project builds that protocol (BB84) from real quantum circuits and tests it on the Qiskit Aer simulator.
+## Overview
 
-- **Intern:** [Your Name]
-- **Internship:** Quantum Computing Virtual Internship, [Organisation]
-- **Level:** Beginner (independent project; check against the handbook)
+Quantum Key Distribution (QKD) allows two parties to establish a shared secret key using the principles of quantum mechanics.
 
-## Main results
+This project implements the BB84 Quantum Key Distribution protocol using Python and Qiskit. It simulates communication between Alice and Bob while introducing Eve, an eavesdropper, who attempts to intercept transmitted qubits.
 
-| Scenario | Errors in the key (QBER) | Eve's correct bits | Key accepted? |
+Since measuring a quantum state can disturb it, Eve's interference introduces errors that Alice and Bob can detect by calculating the Quantum Bit Error Rate (QBER).
+
+The project uses Qiskit Aer to simulate quantum circuits and evaluate the security of the BB84 protocol under different conditions.
+
+## Project Details
+
+- **Intern:** Kushal
+- **Internship:** Quantum Computing Virtual Internship, 1BMB
+- **Institution:** Alliance University
+- **Project Level:** Beginner – Independent Project
+
+## Key Results
+
+| Scenario | QBER | Eve's correct bits | Key status |
 |---|---|---|---|
-| Quantum channel, no Eve | 0.0% | - | Yes |
-| Quantum channel, Eve on every qubit | 25.9% (theory 25%) | 75.7% | No |
-| Classical channel, Eve copies | 0.0% | 100% | Yes, wrongly |
+| Quantum channel without Eve | 0.0% | — | Accepted |
+| Quantum channel with full interception | 25.9% | 75.7% | Rejected |
 
-![Error rates](outputs/charts/exp3_qber_comparison.png)
+The simulated error rate of 25.9% closely matches the theoretical value of 25%.
 
-## Run it on your computer
+**Classical channel comparison:** An ordinary classical bit can be copied without introducing errors. This is an illustrative comparison rather than a separately simulated experiment.
 
-You need Python 3.10 or newer (tested on 3.13).
+## Results Visualization
+
+[View QBER Comparison Chart](outputs/charts/exp3_qber_comparison.png)
+
+## Experiments Performed
+
+The project includes six experiments:
+
+1. **BB84 State Verification:** Testing quantum states and measurement bases.
+2. **Communication Without Eve:** Verifying secure transmission without interception.
+3. **Intercept-and-Resend Attack:** Measuring errors introduced by Eve.
+4. **Eavesdropper Detection:** Studying how the number of compared bits affects detection probability.
+5. **Quantum Channel Noise:** Analysing the effect of different noise levels.
+6. **Partial Interception:** Studying how Eve's interception percentage affects QBER.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python 3.13 | Main programming language |
+| Qiskit 2.6.3 | Quantum circuit construction |
+| Qiskit Aer 0.18.4 | Quantum circuit simulation |
+| NumPy | Numerical calculations |
+| Matplotlib | Data visualization |
+| pytest | Automated testing |
+
+## Installation and Execution
+
+### Prerequisites
+
+- Python 3.10 or newer
+- Git
+- VS Code (optional)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/KushalPA15/bb84-quantum-key-distribution.git
+cd bb84-quantum-key-distribution
+```
+
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate          # Windows
-source venv/bin/activate       # Mac or Linux
-pip install -r requirements.txt
-python src/main.py             # about 1 minute; refreshes everything in outputs/
-python -m pytest               # 19 tests; writes a test report
 ```
 
-The last line of `main.py` should be `Done. All outputs are saved in: ...`. The seed is fixed, so with the same package versions you should get the same numbers.
+### 3. Activate the environment
 
-## Run it in Google Colab
+**Windows:**
 
-Open https://colab.research.google.com, choose **File → Upload notebook**, pick `notebooks/bb84_experiment.ipynb`, then **Runtime → Run all**. The notebook needs no other file.
+```bat
+venv\Scripts\activate
+```
 
-## Folder guide
+**Mac/Linux:**
 
-| Path | What it holds |
-|---|---|
-| `src/quantum_circuit.py` | Builds the quantum circuits |
-| `src/simulator.py` | Runs circuits on Aer; adds channel noise |
-| `src/bb84_protocol.py` | The protocol: send, sift, check, make key |
-| `src/experiments.py` | The six experiments |
-| `src/plots.py` | Circuit diagrams and charts |
-| `src/main.py` | Runs everything and saves the outputs |
-| `tests/` | 19 tests of circuits, gates, protocol and results |
-| `notebooks/` | Self-contained Colab notebook, already executed |
-| `outputs/` | Diagrams, charts, CSV tables, log and test report |
-| `documentation/` | Quantum concepts, full project report, viva guide |
-| `presentation/` | PowerPoint and speaker notes |
-| `submission/` | Checklist, project summary, GitHub steps |
+```bash
+source venv/bin/activate
+```
 
-## Limits
+### 4. Install dependencies
 
-This is a learning simulation, not a security product. It has no real photons, error correction, privacy amplification or authentication. It makes no claim of quantum speed-up.
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the project
+
+```bash
+python src/main.py
+```
+
+The program executes all six experiments and generates the corresponding outputs, including circuit diagrams, charts, tables and experiment logs.
+
+### 6. Run automated tests
+
+```bash
+python -m pytest
+```
+
+**Test Results:** 19 automated tests passed.
+
+## Run Using Google Colab
+
+The project also provides a self-contained Jupyter notebook.
+
+1. Open [Google Colab](https://colab.research.google.com/).
+2. Select **File → Upload notebook**.
+3. Upload `notebooks/bb84_experiment.ipynb`.
+4. Select **Runtime → Run all**.
+
+## Project Structure
+
+```text
+bb84-quantum-key-distribution/
+│
+├── src/
+│   ├── quantum_circuit.py
+│   ├── simulator.py
+│   ├── bb84_protocol.py
+│   ├── experiments.py
+│   ├── plots.py
+│   └── main.py
+│
+├── tests/
+│
+├── notebooks/
+│   └── bb84_experiment.ipynb
+│
+├── outputs/
+│   ├── circuit_diagrams/
+│   ├── charts/
+│   ├── tables/
+│   └── experiment_logs/
+│
+├── documentation/
+├── presentation/
+├── submission/
+├── requirements.txt
+└── README.md
+```
+
+## Important Directories
+
+- `src/` – Implementation of quantum circuits, BB84 protocol and experiments.
+- `tests/` – Automated tests for circuits, gates and protocol functionality.
+- `notebooks/` – Google Colab implementation.
+- `outputs/` – Generated charts, circuit diagrams, tables and experiment results.
+- `documentation/` – Project report and supporting documentation.
+- `presentation/` – Project presentation and speaker notes.
+- `submission/` – Project submission materials.
+
+## Limitations
+
+- This is a quantum computing simulation, not a real quantum communication system.
+- No physical photons or real quantum hardware are used.
+- Only the intercept-and-resend attack is implemented.
+- Error correction and privacy amplification are not implemented.
+- Authentication between Alice and Bob is not implemented.
+- Photon loss and detector faults are not modelled.
+- The generated keys must not be used for real-world security.
+
+## Future Improvements
+
+- Implement quantum error correction.
+- Add privacy amplification.
+- Test circuits on real IBM quantum hardware.
+- Model photon loss over communication distance.
+- Compare BB84 with the entanglement-based E91 protocol.
 
 ## Acknowledgement
 
-AI assistance: Claude (Anthropic) was used to help select the topic, write the code and tests, run the experiments, and draft the documentation and slides. The intern installed the project on their own Windows computer (Python 3.11) and ran the 19 automated tests, which all passed.
+AI assistance: Claude (Anthropic) was used to help select the project topic, develop the code and tests, conduct experiments, and prepare the project documentation and presentation.
+
+The project was installed and executed on a local Windows computer, and all 19 automated tests passed.
+
+---
+
+**Project:** Quantum Key Distribution with Qiskit  
+**Protocol:** BB84  
+**Institution:** Alliance University
