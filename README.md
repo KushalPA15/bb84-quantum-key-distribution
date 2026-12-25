@@ -17,7 +17,7 @@ The project uses Qiskit Aer to simulate quantum circuits and evaluate the securi
 - **Intern:** Kushal
 - **Internship:** Quantum Computing Virtual Internship, 1BMB
 - **Institution:** Alliance University
-- **Project Level:** Beginner – Independent Project
+- **Project Level:** Beginner 
 
 ## Key Results
 
